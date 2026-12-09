@@ -1,6 +1,6 @@
 //! Dosyaya log yazma ve token maskeleme.
 //!
-//! Log `~/.local/state/digcord/digcord.log` (`dirs::state_dir()`, yoksa
+//! Log `~/.local/state/digcord/digcord.log.YYYY-MM-DD` (`dirs::state_dir()`, yoksa
 //! `dirs::data_local_dir()`) dosyasına, ayrı bir thread üzerinden
 //! (`tracing_appender::non_blocking`) yazılır; UI thread'i diske beklemez.
 //! Yazılan her satırdaki token benzeri dizeler `[TOKEN]` ile değiştirilir.
@@ -33,8 +33,9 @@ pub fn init() -> anyhow::Result<WorkerGuard> {
     std::fs::create_dir_all(&dir)
         .with_context(|| format!("log dizini oluşturulamadı: {}", dir.display()))?;
     let appender = RollingFileAppender::builder()
-        .rotation(Rotation::NEVER)
+        .rotation(Rotation::DAILY)
         .filename_prefix("digcord.log")
+        .max_log_files(7)
         .build(&dir)
         .context("log dosyası açılamadı")?;
     let (writer, guard) = tracing_appender::non_blocking(appender);
