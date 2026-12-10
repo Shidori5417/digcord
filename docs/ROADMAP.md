@@ -7,7 +7,7 @@ Testler yan hesapta, kendi açtığın test sunucusunda yapılır.
 - [x] Git deposu + GitHub deposu (başta private açıldı, şimdi public) (bkz. `GIT_WORKFLOW.md`), dokümanlar ilk commit olarak push'lanmış.
 - [x] Cargo workspace, crate'ler boş ama derleniyor; `cargo clippy --all-targets -- -D warnings` temiz.
 - [x] Tüm crate'lerde lisans bilgisi (şimdi `license = "MIT"`) ve `publish = false`.
-- [x] tracing → dosyaya log (`~/.local/state/digcord/digcord.log`), token maskeleme.
+- [x] tracing → dosyaya log (`~/.local/state/digcord/digcord.log.YYYY-MM-DD`), token maskeleme.
 - [x] ratatui iskeleti: boş üç panel, `q` ile çıkış, panic'te terminal geri yükleniyor.
 - [x] CI: fmt + clippy + test (GitHub Actions).
 
